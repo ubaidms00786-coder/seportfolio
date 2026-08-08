@@ -1,0 +1,359 @@
+/* =========================================================
+   STMU SE Portfolio — animations.css
+   Keyframes · Scroll Animations · Transitions
+   ========================================================= */
+
+/* ── Keyframes ────────────────────────────────────────────── */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.2); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(1deg); }
+  66%       { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-20px); }
+}
+
+@keyframes slide-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes slide-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes loading-fill {
+  0%   { width: 0%; }
+  30%  { width: 40%; }
+  60%  { width: 70%; }
+  80%  { width: 88%; }
+  100% { width: 100%; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+@keyframes typewriter {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+  50%       { box-shadow: 0 0 40px rgba(16, 185, 129, 0.6); }
+}
+
+@keyframes border-spin {
+  to { --border-angle: 360deg; }
+}
+
+/* ── Scroll-Triggered Animation Classes ───────────────────── */
+/* Add 'data-animate' attribute to elements you want animated on scroll */
+
+[data-animate] {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+[data-animate="fade-up"] {
+  transform: translateY(40px);
+}
+
+[data-animate="fade-in"] {
+  transform: none;
+}
+
+[data-animate="slide-left"] {
+  transform: translateX(-40px);
+}
+
+[data-animate="slide-right"] {
+  transform: translateX(40px);
+}
+
+[data-animate="scale-in"] {
+  transform: scale(0.9);
+}
+
+[data-animate="fade-up-stagger"] {
+  transform: translateY(40px);
+}
+
+/* When element enters viewport */
+[data-animate].animated {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger delays for children */
+.stagger-children > *:nth-child(1)  { transition-delay: 0.0s; }
+.stagger-children > *:nth-child(2)  { transition-delay: 0.1s; }
+.stagger-children > *:nth-child(3)  { transition-delay: 0.2s; }
+.stagger-children > *:nth-child(4)  { transition-delay: 0.3s; }
+.stagger-children > *:nth-child(5)  { transition-delay: 0.4s; }
+.stagger-children > *:nth-child(6)  { transition-delay: 0.5s; }
+.stagger-children > *:nth-child(7)  { transition-delay: 0.6s; }
+.stagger-children > *:nth-child(8)  { transition-delay: 0.7s; }
+.stagger-children > *:nth-child(9)  { transition-delay: 0.8s; }
+.stagger-children > *:nth-child(10) { transition-delay: 0.9s; }
+.stagger-children > *:nth-child(11) { transition-delay: 1.0s; }
+.stagger-children > *:nth-child(12) { transition-delay: 1.1s; }
+
+/* Hero animations */
+.hero-text > * {
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards;
+}
+
+.hero-text > *:nth-child(1) { animation-delay: 0.4s; }
+.hero-text > *:nth-child(2) { animation-delay: 0.6s; }
+.hero-text > *:nth-child(3) { animation-delay: 0.8s; }
+.hero-text > *:nth-child(4) { animation-delay: 1.0s; }
+.hero-text > *:nth-child(5) { animation-delay: 1.2s; }
+
+.hero-visual {
+  opacity: 0;
+  animation: fade-up 1s ease 0.8s forwards;
+}
+
+/* Counter animation */
+.counter-number[data-counted="true"] {
+  animation: count-up 0.5s ease forwards;
+}
+
+/* Gradient text shimmer */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--clr-emerald) 0%,
+    var(--clr-accent) 30%,
+    var(--clr-emerald-2) 60%,
+    var(--clr-accent) 90%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Glowing card */
+.glow-card {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Rotating icon */
+.rotate-icon {
+  display: inline-block;
+  animation: rotate-slow 10s linear infinite;
+}
+
+/* Typing cursor */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: var(--clr-emerald);
+  font-weight: 300;
+}
+
+/* Parallax elements */
+.parallax-slow   { will-change: transform; }
+.parallax-medium { will-change: transform; }
+.parallax-fast   { will-change: transform; }
+
+/* Card hover lift */
+.lift-on-hover {
+  transition: transform var(--t-spring), box-shadow var(--t-normal);
+}
+
+.lift-on-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* Entrance animations for page load */
+.page-enter {
+  animation: fade-in 0.6s ease forwards;
+}
+
+/* Underline animation on hover */
+.underline-anim {
+  position: relative;
+}
+
+.underline-anim::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--clr-emerald);
+  transition: width var(--t-normal);
+}
+
+.underline-anim:hover::after {
+  width: 100%;
+}
+
+/* Progress bar animation */
+.progress-bar {
+  height: 4px;
+  background: var(--clr-border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--clr-emerald), var(--clr-accent));
+  border-radius: 2px;
+  width: 0%;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-fill.animated {
+  width: var(--progress);
+}
+
+/* Orbit animation for decorative elements */
+.orbit-container {
+  position: relative;
+  width: 250px;
+  height: 250px;
+}
+
+.orbit-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  animation: orbit linear infinite;
+}
+
+.orbit-item:nth-child(1) { animation-duration: 8s; }
+.orbit-item:nth-child(2) { animation-duration: 12s; animation-direction: reverse; }
+.orbit-item:nth-child(3) { animation-duration: 16s; }
+
+/* Particle dots */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Scan line effect */
+@keyframes scan {
+  0%   { top: -10%; }
+  100% { top: 110%; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(16,185,129,0.3), transparent);
+  animation: scan 4s linear infinite;
+}
+
+/* ── Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-animate] {
+    opacity: 1;
+    transform: none;
+  }
+}
