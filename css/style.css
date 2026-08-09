@@ -97,8 +97,12 @@
   padding: 0;
 }
 
-a {
-  text-decoration: none;
+a,
+a:hover,
+a:focus,
+a:active,
+a:visited {
+  text-decoration: none !important;
   color: inherit;
 }
 
@@ -117,7 +121,7 @@ html {
   -webkit-text-size-adjust: 100%;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden; /* defensive: shouldn't be relied on alone */
+  overflow-x: clip;
 }
 
 body {
@@ -128,7 +132,7 @@ body {
   width: 100%;
   max-width: 100%;
   margin: 0;
-  overflow-x: hidden; /* defensive: actual fixes below */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -162,16 +166,21 @@ body {
   top: 0;
   left: 0;
   right: 0;
+  width: 100%;
   height: var(--nav-h);
   z-index: 1000;
   display: flex;
   align-items: center;
   padding: 0 clamp(16px, 4vw, 48px); /* responsive-safe horizontal padding */
   transition: all var(--t-normal);
+  background: rgba(10, 15, 13, 0.95);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--clr-border);
 }
 
 .navbar.scrolled {
-  background: rgba(10, 15, 13, 0.85);
+  background: rgba(10, 15, 13, 0.95);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--clr-border);
@@ -248,8 +257,12 @@ body {
   padding: 0;
 }
 
-.navbar a {
-  text-decoration: none;
+.navbar a,
+.navbar a:hover,
+.navbar a:focus,
+.navbar a:active,
+.navbar a:visited {
+  text-decoration: none !important;
 }
 
 .nav-links {
@@ -270,7 +283,9 @@ body {
 .nav-links li::before,
 .nav-links li::after,
 .nav-links::before,
-.nav-links::after { content: none !important; display: none !important; }
+.nav-links::after,
+.nav-links a::before,
+.nav-links a::after { content: none !important; display: none !important; }
 .nav-links a {
   font-size: 0.85rem;
   font-weight: 500;
@@ -280,17 +295,20 @@ body {
   transition: all var(--t-fast);
   white-space: nowrap;
   overflow: visible;
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a.active,
+.nav-links a:focus {
   color: var(--clr-white);
   background: var(--glass-bg);
+  text-decoration: none !important;
 }
 
 .nav-links a.active {
   color: var(--clr-emerald);
+  text-decoration: none !important;
 }
 
 .nav-cta {
