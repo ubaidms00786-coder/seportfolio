@@ -173,7 +173,7 @@ body {
 .nav-logo {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: var(--space-sm);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.1rem;
@@ -200,13 +200,13 @@ body {
 }
 
 .nav-logo-text span:first-child {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--clr-white);
 }
 
 .nav-logo-text span:last-child {
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 500;
   color: var(--clr-text-muted);
   letter-spacing: 0.05em;
@@ -307,11 +307,23 @@ body {
   cursor: pointer;
 }
 
-.hamburger span {
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  flex: 0 0 auto; /* prevent logo from growing */
+}
   display: block;
   width: 24px;
   height: 2px;
   background: var(--clr-text);
+  max-width: clamp(120px, 28vw, 360px);
+  overflow: hidden;
+  text-overflow: ellipsis;
   border-radius: 2px;
   transition: all var(--t-normal);
 }
@@ -1471,21 +1483,30 @@ section {
   display: flex;
   align-items: flex-end;
   padding: var(--space-lg);
-  opacity: 0;
-  transition: opacity var(--t-normal);
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex: 1 1 auto; /* links take available space */
+  justify-content: center;
+  min-width: 0;
 }
-
-.gallery-item:hover .gallery-overlay {
-  opacity: 1;
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: all var(--t-fast);
+  white-space: nowrap; /* keep links on one line */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-
-.gallery-overlay-content h4 {
-  font-size: 1rem;
-  font-weight: 700;
   color: var(--clr-white);
 }
 
 .gallery-overlay-content p {
+  flex: 0 0 auto;
   font-size: 0.8rem;
   color: var(--clr-text-muted);
 }
