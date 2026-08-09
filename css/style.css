@@ -164,10 +164,11 @@ body {
   max-width: var(--container);
   margin: 0 auto;
   width: 100%;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* left / center / right */
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
+  column-gap: var(--space-xl);
 }
 
 .nav-logo {
@@ -178,7 +179,9 @@ body {
   font-weight: 800;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
-  flex: 0 0 auto;
+  grid-column: 1 / 2;
+  flex: 0 1 auto;
+  min-width: 0; /* allow shrinking on small screens */
 }
 
 .nav-logo-icon {
@@ -198,9 +201,10 @@ body {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
-  max-width: clamp(120px, 28vw, 360px);
+  max-width: clamp(100px, 22vw, 300px);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .nav-logo-text span:first-child {
@@ -220,16 +224,22 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
-  flex: 1 1 auto;
+  gap: clamp(6px, 1.2vw, 12px);
   justify-content: center;
-  min-width: 0;
+  flex-wrap: nowrap;
+  overflow: visible;
+  grid-column: 2 / 3; /* place in center column */
   margin: 0;
   padding: 0;
   list-style: none;
+  min-width: 0; /* important to allow flex children to shrink */
 }
 .nav-links li { list-style: none; }
 .nav-links li::marker { display: none; }
+.nav-links li::before,
+.nav-links li::after,
+.nav-links::before,
+.nav-links::after { content: none !important; display: none !important; }
 .nav-links a {
   font-size: 0.85rem;
   font-weight: 500;
@@ -238,8 +248,7 @@ body {
   border-radius: var(--radius-sm);
   transition: all var(--t-fast);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
 }
 
 .nav-links a:hover,
@@ -256,6 +265,8 @@ body {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  grid-column: 3 / 4;
+  justify-self: end;
 }
 
 .btn {
