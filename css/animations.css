@@ -300,8 +300,8 @@
 /* Orbit animation for decorative elements */
 .orbit-container {
   position: relative;
-  width: 250px;
-  height: 250px;
+  width: clamp(120px, 30vw, 250px);
+  height: clamp(120px, 30vw, 250px);
 }
 
 .orbit-center {

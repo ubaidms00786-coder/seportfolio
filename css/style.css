@@ -100,6 +100,9 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; /* defensive: shouldn't be relied on alone */
 }
 
 body {
@@ -107,20 +110,24 @@ body {
   background-color: var(--clr-bg);
   color: var(--clr-text);
   line-height: 1.7;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden; /* defensive: actual fixes below */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-img { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-ul, ol { list-style: none; }
-button { cursor: pointer; font-family: inherit; border: none; background: none; }
-input, textarea { font-family: inherit; }
-
-/* ── 4. Scroll Progress Bar ───────────────────────────────── */
-#scroll-progress {
-  position: fixed;
+.success-stat-card {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-xl);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  transition: all var(--t-spring);
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
   top: 0;
   left: 0;
   height: 3px;
@@ -141,7 +148,7 @@ input, textarea { font-family: inherit; }
   z-index: 1000;
   display: flex;
   align-items: center;
-  padding: 0 var(--space-xl);
+  padding: 0; /* remove external horizontal padding to avoid unexpected overflow */
   transition: all var(--t-normal);
 }
 
@@ -220,6 +227,7 @@ input, textarea { font-family: inherit; }
   border-radius: var(--radius-sm);
   transition: all var(--t-fast);
   white-space: nowrap;
+  white-space: normal; /* allow wrapping on very small screens */
 }
 
 .nav-links a:hover,
@@ -314,9 +322,11 @@ input, textarea { font-family: inherit; }
 
 /* ── 6. Container & Section Layout ───────────────────────── */
 .container {
-  max-width: var(--container);
+  width: 100%;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 var(--space-xl);
+  padding-left: clamp(16px, 4vw, 48px);
+  padding-right: clamp(16px, 4vw, 48px);
 }
 
 section {
@@ -621,13 +631,15 @@ section {
 
 .hero-floating-badge.badge-ai {
   top: 5%;
-  right: -5%;
+  right: 8px; /* keep badge inside viewport */
+  transform: translateX(0);
   animation-delay: 0s;
 }
 
 .hero-floating-badge.badge-cloud {
   bottom: 15%;
-  left: -8%;
+  left: 8px; /* keep badge inside viewport */
+  transform: translateX(0);
   animation-delay: -3s;
 }
 
@@ -714,6 +726,10 @@ section {
   font-weight: 600;
   color: var(--clr-emerald-2);
   white-space: nowrap;
+  white-space: nowrap; /* chips are short; keep as nowrap but container will be constrained */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .about-content {
@@ -955,12 +971,13 @@ section {
 .timeline {
   position: relative;
   padding-left: 40px;
+  max-width: 100%;
 }
 
 .timeline::before {
   content: '';
   position: absolute;
-  left: 15px;
+  left: 14px;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -982,10 +999,10 @@ section {
 
 .timeline-dot {
   position: absolute;
-  left: -33px;
+  left: 6px; /* keep inside small screens */
   top: 4px;
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   background: var(--clr-emerald);
   border-radius: 50%;
   border: 3px solid var(--clr-bg-2);
@@ -1040,8 +1057,8 @@ section {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 800px;
-  height: 800px;
+  width: clamp(240px, 50vw, 800px);
+  height: clamp(240px, 50vw, 800px);
   background: radial-gradient(circle, rgba(26,122,74,0.08) 0%, transparent 70%);
   pointer-events: none;
 }
@@ -1168,8 +1185,10 @@ section {
   display: flex;
   gap: var(--space-md);
   animation: slide-left 30s linear infinite;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
+  flex-wrap: nowrap;
+  overflow: hidden;
 }
 
 .workshops-row.reverse {
@@ -1507,7 +1526,7 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+}
 }
 
 .faculty-card:hover .faculty-image img {
@@ -1622,12 +1641,13 @@ section {
 .facility-card::before {
   content: '';
   position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 200px;
-  height: 200px;
+  top: -40%;
+  right: 8px; /* keep decorative element inside */
+  width: clamp(120px, 18vw, 200px);
+  height: clamp(120px, 18vw, 200px);
   background: radial-gradient(circle, rgba(16,185,129,0.06) 0%, transparent 70%);
   transition: all var(--t-slow);
+  pointer-events: none;
 }
 
 .facility-card:hover {
@@ -1638,7 +1658,7 @@ section {
 
 .facility-card:hover::before {
   top: -30%;
-  right: -30%;
+  right: 8px;
 }
 
 .facility-icon {
@@ -1753,8 +1773,10 @@ section {
   display: flex;
   gap: var(--space-xl);
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  width: max-content;
+  width: 100%;
   max-width: 100%;
+  flex-wrap: nowrap;
+  overflow: hidden;
 }
 
 .testimonial-card {
@@ -2303,7 +2325,7 @@ footer {
   background: rgba(10, 15, 13, 0.97);
   backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--clr-border);
-  padding: var(--space-xl);
+  padding: clamp(12px, 4vw, 28px);
   z-index: 999;
   transform: translateY(-100%);
   opacity: 0;
@@ -2386,7 +2408,7 @@ footer {
 }
 
 .loading-bar-container {
-  width: 200px;
+  width: clamp(180px, 28vw, 320px);
   height: 2px;
   background: var(--clr-border);
   border-radius: 1px;
@@ -2401,7 +2423,9 @@ footer {
   border-radius: 1px;
 }
 
-.loading-text {
+  height: auto;
+  max-height: 480px;
+}
   font-size: 0.78rem;
   color: var(--clr-text-muted);
   letter-spacing: 0.1em;

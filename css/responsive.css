@@ -46,9 +46,9 @@
   .hero-text { align-items: center; }
   .hero-subtitle { max-width: 100%; }
   .hero-visual { order: -1; }
-  .hero-floating-badge.badge-ai { top: -5%; right: 0; }
-  .hero-floating-badge.badge-cloud { bottom: -5%; left: 0; }
-  .hero-code-window { max-width: 420px; }
+  .hero-floating-badge.badge-ai { top: 5%; right: 8px; }
+  .hero-floating-badge.badge-cloud { bottom: 15%; left: 8px; }
+  .hero-code-window { max-width: 86%; margin: 0 auto; }
 
   /* About */
   .about-grid { grid-template-columns: 1fr; gap: var(--space-2xl); }
@@ -218,7 +218,7 @@
   .faculty-grid { grid-template-columns: 1fr; }
   .timeline { padding-left: 24px; }
   .timeline::before { left: 8px; }
-  .timeline-dot { left: -18px; }
+  .timeline-dot { left: 6px; }
 
   .about-pillars { display: none; }
 
